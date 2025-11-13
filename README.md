@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## 技术栈
 
-## Getting Started
+- **Next.js 15.4** - React框架
+- **React 19** - UI库
+- **TypeScript** - 类型安全
+- **Tailwind CSS** - 样式框架
+- **Zustand** - 状态管理
+- **Lucide React** - 图标库
+- **React Markdown** - Markdown渲染
 
-First, run the development server:
+## 功能特性
+
+- ✨ 现代化的UI设计
+- 🌓 支持暗黑模式切换（带动画效果）
+- 📝 文章列表和详情展示
+- 🔗 友链管理
+- 💬 留言板功能
+- 📱 响应式设计
+- 🎨 打字机效果
+- 🎯 动画效果
+
+## 开始使用
+
+### 安装依赖
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 配置环境变量
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+复制 `.env.example` 为 `.env.local` 并配置API地址：
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cp .env.example .env.local
+```
 
-## Learn More
+### 运行开发服务器
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+pnpm dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+在浏览器中打开 [http://localhost:3000](http://localhost:3000) 查看结果。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 构建生产版本
 
-## Deploy on Vercel
+```bash
+pnpm build
+pnpm start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 项目结构
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+├── app/                    # Next.js App Router页面
+│   ├── articles/          # 文章页面
+│   ├── links/             # 友链页面
+│   ├── message/           # 留言板页面
+│   ├── layout.tsx         # 根布局
+│   ├── page.tsx           # 首页
+│   └── globals.css        # 全局样式
+├── components/            # React组件
+│   ├── Header/           # 头部组件
+│   ├── Footer.tsx        # 底部组件
+│   ├── TypeWriter.tsx    # 打字机组件
+│   ├── SvgIcon.tsx       # SVG图标组件
+│   ├── NoiseBg.tsx       # 噪点背景组件
+│   └── MDPreview.tsx     # Markdown预览组件
+└── lib/                   # 工具库
+    ├── store.ts          # Zustand状态管理
+    └── api.ts            # API接口
+
+```
+
+## 页面说明
+
+- **首页 (/)**: 个人介绍和技术栈展示
+- **文章列表 (/articles)**: 展示所有文章
+- **文章详情 (/articles/[id])**: 文章详细内容
+- **友链 (/links)**: 友情链接展示和申请
+- **留言板 (/message)**: 访客留言功能
+
+## 已忽略组件
+
+以下组件在重构时已被忽略：
+- AI组件
+- Chat组件
+- Music组件
+
+## 开发说明
+
+- 使用 `pnpm lint` 检查代码规范
+- 使用 `pnpm format` 格式化代码
+- 使用 `pnpm test` 运行测试
+
+## License
+
+MIT
